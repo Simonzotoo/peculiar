@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peculiar Solutions | Business Consultancy, Supply, Branding, Tech and Logistics in Accra</title>
+<meta name="description" content="Peculiar Solutions is a registered Accra firm in Adenta. Business development, financial advisory, HR, marketing and branding, technology, trading and supply, and shipping for growing businesses.">
+<meta name="theme-color" content="#071232">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/hero-sm.webp" imagesrcset="assets/img/hero-sm.webp 1200w, assets/img/hero.webp 2400w" imagesizes="100vw">
+<style>
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/hanken-grotesk-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/fonts/hanken-grotesk-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --ink:#0B1B44;
+  --ink-2:#071232;
+  --cyan:#1096CD;
+  --cyan-text:#0D73AA;
+  --paper:#F4F6FA;
+  --line:#DDE3EE;
+  --text:#172036;
+  --muted:#535D75;
+  --on-ink:#E4EAF6;
+  --on-ink-2:#A8B6D4;
+  --font:"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --gutter:22px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);font-size:1.0625rem;line-height:1.65;color:var(--text);background:#fff;-webkit-font-smoothing:antialiased;caret-color:var(--cyan)}
+::selection{background:var(--cyan);color:#fff}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit;text-underline-offset:.22em}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.wrap{width:min(1240px, 100% - var(--gutter)*2);margin-inline:auto}
+.skip{position:absolute;left:12px;top:-80px;background:#fff;color:var(--ink);padding:10px 16px;z-index:200;font-weight:600}
+.skip:focus{top:12px}
+
+h1,h2,h3,h4{font-weight:500;line-height:1.08;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+h2{font-size:clamp(2rem, 6vw, 3.6rem)}
+h3{font-size:clamp(1.6rem, 4vw, 2.3rem)}
+h4{font-size:1.2rem;letter-spacing:-.015em;line-height:1.25;font-weight:600}
+p{text-wrap:pretty}
+.lede{font-size:clamp(1.1rem, 1.6vw, 1.3rem);line-height:1.55;color:var(--muted);max-width:52ch}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 26px;border-radius:999px;font-weight:600;font-size:1rem;text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .2s var(--ease),translate .45s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn svg{width:20px;height:20px;flex:none;transition:transform .25s var(--ease)}
+.btn:hover svg.arr{transform:translateX(3px)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{background:var(--on-ink)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:var(--ink-2)}
+.btn-outline-light{border-color:rgba(255,255,255,.5);color:#fff}
+.btn-outline-light:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--cyan-text);text-decoration:none;min-height:44px}
+.link svg{width:18px;height:18px;transition:transform .25s var(--ease)}
+.link:hover svg{transform:translateX(3px)}
+.link:hover{text-decoration:underline}
+
+/* ---------- Header ---------- */
+.site-head{position:fixed;inset:0 0 auto 0;z-index:80;color:#fff;transition:background-color .35s var(--ease),box-shadow .35s var(--ease),transform .5s var(--ease)}
+.site-head.tuck{transform:translateY(-100%)}
+.site-head.solid{background:rgba(7,18,50,.94);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+@supports (backdrop-filter:blur(10px)){.site-head.solid{background:rgba(7,18,50,.82);backdrop-filter:blur(10px)}}
+.head-row{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:600;font-size:1.12rem;letter-spacing:-.02em}
+.brand img{height:40px;width:auto}
+@media (min-width:1000px){.brand img{height:48px}}
+.foot-logo{height:56px;width:auto;margin-bottom:28px}
+.nav{display:none}
+.menu-btn{width:46px;height:46px;margin-right:-10px;border:0;background:none;color:#fff;cursor:pointer;position:relative;z-index:2}
+.menu-btn span{display:block;width:24px;height:2px;background:currentColor;border-radius:2px;position:absolute;left:11px;transition:transform .35s var(--ease),opacity .2s}
+.menu-btn span:nth-child(1){top:16px}.menu-btn span:nth-child(2){top:22px}.menu-btn span:nth-child(3){top:28px}
+.menu-open .menu-btn span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-open .menu-btn span:nth-child(2){opacity:0}
+.menu-open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+.overlay{position:fixed;inset:0;z-index:70;background:var(--ink-2);color:#fff;padding:100px var(--gutter) calc(32px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s .35s}
+.menu-open .overlay{opacity:1;visibility:visible;transition:opacity .35s var(--ease),visibility 0s}
+.overlay ul{list-style:none}
+.overlay li a{display:block;font-size:2.1rem;font-weight:500;letter-spacing:-.03em;padding:10px 0;color:#fff;text-decoration:none;transform:translateY(14px);opacity:0;transition:transform .5s var(--ease),opacity .5s var(--ease)}
+.menu-open .overlay li a{transform:none;opacity:1}
+.menu-open .overlay li:nth-child(2) a{transition-delay:.04s}.menu-open .overlay li:nth-child(3) a{transition-delay:.08s}.menu-open .overlay li:nth-child(4) a{transition-delay:.12s}
+.overlay .ov-foot{display:grid;gap:12px}
+.overlay .ov-foot p{color:var(--on-ink-2);font-size:.95rem;margin-top:6px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--ink-2);padding:0}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%}
+.hero picture img{object-fit:cover;object-position:60% 40%;scale:1.12;translate:0 var(--py,0px);animation:settle 2.8s var(--ease) .1s forwards}
+@keyframes settle{from{scale:1.12}to{scale:1.04}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(7,18,50,.55) 0%, rgba(7,18,50,.15) 30%, rgba(7,18,50,.55) 62%, rgba(7,18,50,.94) 100%)}
+.hero-inner{position:relative;z-index:2;width:100%;padding:120px 0 40px}
+.hero h1{color:#fff;font-size:clamp(2.4rem, min(10.5vw, 10.5svh), 6.2rem);line-height:1;letter-spacing:-.045em;max-width:13ch}
+.hero .sub{margin-top:20px;font-size:clamp(1.08rem, 1.7vw, 1.3rem);line-height:1.5;color:var(--on-ink);max-width:44ch}
+.hero-cta{display:grid;gap:12px;margin-top:30px}
+.hero-facts{display:none}
+
+.facts-strip{background:var(--ink-2);color:var(--on-ink)}
+.facts-strip dl{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.12)}
+.facts-strip div{padding:18px 0}
+.facts-strip div:nth-child(even){padding-left:18px;border-left:1px solid rgba(255,255,255,.12)}
+.facts-strip div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}
+.facts-strip dt{font-size:.85rem;color:var(--on-ink-2)}
+.facts-strip dd{font-weight:600;font-size:1.02rem;color:#fff;margin-top:2px}
+
+section{padding:80px 0}
+
+/* ---------- Intro ---------- */
+.intro h2{font-weight:400;font-size:clamp(1.75rem, 5.2vw, 3.3rem);line-height:1.15;letter-spacing:-.03em;max-width:24ch}
+.intro h2 strong{font-weight:600}
+.intro-grid{display:grid;gap:36px;margin-top:44px}
+.intro figure{position:relative;overflow:hidden}
+.intro figure img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.intro .copy p{color:var(--muted);font-size:1.08rem}
+.promises{list-style:none;margin-top:28px;border-top:1px solid var(--line)}
+.promises li{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.promises svg{width:22px;height:22px;color:var(--cyan);margin-top:2px}
+.promises strong{display:block;color:var(--ink);font-weight:600}
+.promises span{color:var(--muted);font-size:1rem}
+
+/* ---------- Services ---------- */
+.services{background:var(--paper)}
+.svc-head{display:grid;gap:16px;margin-bottom:48px}
+.pillar{display:grid;gap:28px;padding:44px 0;border-top:1px solid var(--line)}
+.pillar:first-of-type{border-top:0;padding-top:0}
+.pillar figure{position:relative;overflow:hidden}
+.pillar figure img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.pillar .inset{display:none}
+.pillar h3{margin-bottom:12px}
+.pillar .tag{font-size:1.05rem;color:var(--muted);max-width:46ch}
+.svc-items{list-style:none;margin-top:26px}
+.svc-items li{padding:22px 0;border-top:1px solid var(--line)}
+.svc-items h4 svg{display:inline-block;width:22px;height:22px;vertical-align:-4px;margin-right:10px;color:var(--cyan)}
+.svc-items p{color:var(--muted);margin-top:8px;font-size:1.02rem}
+.svc-items .link{margin-top:6px}
+
+/* ---------- Credentials ---------- */
+.creds{background:var(--ink);color:var(--on-ink);padding:64px 0}
+.creds h2{color:#fff;font-size:clamp(1.6rem, 4vw, 2.4rem);max-width:20ch}
+.creds dl{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px;margin-top:36px}
+.creds div{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.18);padding-top:16px}
+.creds dt{order:2;font-size:.92rem;color:var(--on-ink-2);margin-top:6px}
+.creds dd{order:1;white-space:nowrap;font-size:clamp(1.25rem, 3.4vw, 2.2rem);font-weight:400;letter-spacing:-.02em;color:#fff;line-height:1.1}
+
+/* ---------- Process ---------- */
+.steps{list-style:none;display:grid;margin-top:44px}
+.step{position:relative;padding:26px 0;display:grid;grid-template-columns:56px 1fr;gap:12px}
+.step .n{font-size:2.4rem;font-weight:300;line-height:1;color:var(--cyan);letter-spacing:-.04em}
+.step h3{font-size:1.2rem;letter-spacing:-.015em;line-height:1.25;font-weight:600;margin-bottom:6px;margin-top:4px}
+.step p{color:var(--muted)}
+
+/* ---------- Craft band ---------- */
+.craft{background:var(--ink-2);color:var(--on-ink);padding:0}
+.craft-grid{display:grid}
+.craft figure{overflow:hidden}
+.craft figure img{width:100%;aspect-ratio:4/3.4;object-fit:cover;object-position:50% 30%}
+.craft .copy{padding:52px var(--gutter) 64px}
+.craft h2{color:#fff;font-size:clamp(1.9rem, 5vw, 3.2rem);max-width:16ch}
+.craft p{margin-top:18px;font-size:1.1rem;max-width:46ch}
+.craft .btn{margin-top:30px}
+
+/* ---------- Clients ---------- */
+.clients-grid{display:grid;gap:36px}
+.clients figure{overflow:hidden}
+.clients figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.client-list{list-style:none;margin-top:30px;border-top:1px solid var(--line)}
+.client-list li{padding:15px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;font-weight:500;color:var(--ink);font-size:1.05rem}
+.client-list li span{color:var(--muted);font-weight:400;font-size:.95rem;text-align:right}
+
+/* ---------- CTA ---------- */
+.cta{position:relative;color:#fff;overflow:hidden;padding:120px 0}
+.cta picture,.cta picture img{position:absolute;inset:0;width:100%;height:100%}
+.cta picture img{object-fit:cover;object-position:50% 35%;scale:1.18;translate:0 var(--py,0px)}
+.cta::after{content:"";position:absolute;inset:0;background:rgba(7,18,50,.78)}
+.cta .wrap{position:relative;z-index:2}
+.cta h2{color:#fff;max-width:14ch}
+.cta p{margin-top:18px;color:var(--on-ink);font-size:1.15rem;max-width:42ch}
+.cta .row{display:grid;gap:12px;margin-top:32px}
+
+/* ---------- Contact ---------- */
+.contact-grid{display:grid;gap:48px}
+.contact .lede{margin-top:16px}
+.details{list-style:none;margin-top:32px;border-top:1px solid var(--line)}
+.details li{border-bottom:1px solid var(--line)}
+.details a,.details .static{display:grid;grid-template-columns:24px 1fr auto;gap:16px;align-items:center;padding:20px 0;text-decoration:none}
+.details .static{grid-template-columns:24px 1fr;align-items:start}
+.details svg{width:22px;height:22px;color:var(--cyan)}
+.details .go{width:18px;height:18px;color:var(--muted);transition:transform .25s var(--ease)}
+.details a:hover .go{transform:translateX(3px);color:var(--ink)}
+.details small{display:block;font-size:.85rem;color:var(--muted)}
+.details strong{display:block;font-weight:600;color:var(--ink);font-size:1.08rem;line-height:1.35;overflow-wrap:anywhere}
+.details .sub{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
+.details .sub .num{white-space:nowrap}
+
+.form{background:var(--paper);padding:28px 22px}
+.form h3{font-size:1.6rem}
+.form .note-top{color:var(--muted);margin:6px 0 24px}
+.f{margin-bottom:18px}
+.f label{display:block;font-weight:600;font-size:.95rem;color:var(--ink);margin-bottom:7px}
+.f label em{font-style:normal;font-weight:400;color:var(--muted)}
+.f input,.f textarea,.f select{width:100%;min-height:52px;padding:13px 16px;border:1px solid #BCC6D8;border-radius:6px;background:#fff;font-size:1rem;color:var(--text);transition:border-color .2s,box-shadow .2s}
+.f select{appearance:none;cursor:pointer;padding-right:46px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1B44' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:18px}
+.f textarea{min-height:140px;resize:vertical}
+.f input::placeholder,.f textarea::placeholder{color:#5D6780}
+.f input:hover,.f textarea:hover,.f select:hover{border-color:#8B99B5}
+.f input:focus,.f textarea:focus,.f select:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px rgba(16,150,205,.18)}
+.f input:user-invalid,.f textarea:user-invalid{border-color:#B3261E}
+.f .err{display:none;font-size:.9rem;color:#B3261E;margin-top:6px}
+.f input:user-invalid~.err,.f textarea:user-invalid~.err{display:block}
+.form .btn{width:100%;margin-top:4px}
+.form .note{font-size:.9rem;color:var(--muted);margin-top:12px;text-align:center}
+.two{display:grid}
+
+/* ---------- Footer ---------- */
+.site-foot{background:var(--ink-2);color:var(--on-ink-2);padding:64px 0 calc(28px + env(safe-area-inset-bottom));font-size:.98rem}
+.foot-top{display:grid;gap:36px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.1)}
+.foot-top .big{font-size:clamp(1.6rem, 4.5vw, 2.6rem);font-weight:500;letter-spacing:-.03em;color:#fff;line-height:1.15;max-width:18ch}
+.foot-top .big a{color:var(--cyan);text-decoration:none}
+.foot-top .big a:hover{text-decoration:underline}
+.foot-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.site-foot h4{color:#fff;font-size:.95rem;font-weight:600;letter-spacing:0;margin-bottom:12px}
+.site-foot ul{list-style:none}
+.site-foot ul a{display:inline-block;padding:5px 0;text-decoration:none}
+.site-foot a:hover{color:#fff}
+.foot-bottom{display:grid;gap:6px;padding-top:24px;font-size:.88rem}
+
+/* ---------- Floating WhatsApp (phones) ---------- */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:60px;height:60px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 10px 28px -8px rgba(7,18,50,.6);transform:scale(.6);opacity:0;visibility:hidden;transition:transform .35s var(--ease),opacity .25s,visibility 0s .35s}
+.fab.show{transform:none;opacity:1;visibility:visible;transition:transform .35s var(--ease),opacity .25s,visibility 0s}
+.fab svg{width:28px;height:28px}
+
+/* ---------- Reveal ---------- */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .img-rv{clip-path:inset(8% 0 0 0);transition:clip-path 1.2s var(--ease)}
+.js .img-rv img{scale:1.2;translate:0 var(--py,0px);transition:scale 1.6s var(--ease)}
+.js .img-rv.in{clip-path:inset(0)}
+.js .img-rv.in img{scale:1.1}
+@media (hover:hover){.js .img-rv.in:hover img{scale:1.15;transition-duration:.9s}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero picture img{animation:none;scale:1.04}
+  .js .img-rv img{scale:1.05}
+  .js .rv,.js .img-rv,.js .img-rv img{opacity:1;transform:none;clip-path:none;transition:none}
+}
+
+
+/* ---------- Motion layer ---------- */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--cyan);transform-origin:0 50%;transform:scaleX(0);z-index:95;pointer-events:none}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.split .w > span{display:inline-block;transform:translateY(108%);transition:transform 1.05s var(--ease);transition-delay:calc(var(--i) * 38ms + var(--d0, 0ms))}
+.split.in .w > span{transform:none}
+.js .h-in{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.js .hero.ready .h-in{opacity:1;transform:none}
+.js .hero-facts div{opacity:0;transform:translateY(12px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(.75s + var(--i) * 80ms)}
+.js .hero.ready .hero-facts div{opacity:1;transform:none}
+
+.marquee{background:#fff;border-block:1px solid var(--line);overflow:hidden;padding:22px 0;white-space:nowrap}
+.marquee .track{display:inline-flex;align-items:center;gap:40px;padding-right:40px;animation:marq 48s linear infinite;will-change:transform}
+.marquee span{font-size:clamp(1.6rem, 4.6vw, 3.4rem);font-weight:500;letter-spacing:-.035em;color:var(--ink)}
+.marquee span:nth-child(4n+3){color:transparent;-webkit-text-stroke:1.2px var(--ink)}
+.marquee i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--cyan)}
+.marquee{position:relative}
+.marquee:hover .track,.marquee.paused .track{animation-play-state:paused}
+.mq-btn{position:absolute;right:12px;top:50%;translate:0 -50%;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px -6px rgba(7,18,50,.3)}
+.mq-btn svg{width:16px;height:16px}
+.mq-btn .pl{display:none}
+.marquee.paused .mq-btn .pa{display:none}
+.marquee.paused .mq-btn .pl{display:block}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+.js .svc-items h4 svg,.js .promises svg{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.6s var(--ease);transition-delay:calc(.3s + var(--i,0) * 120ms)}
+.js .rv.in .svc-items h4 svg,.js .rv.in .promises svg,.js .rv.in.promises svg{stroke-dashoffset:0}
+.js .svc-items li,.js .client-list li,.js .promises li{opacity:0;translate:0 14px;transition:opacity .8s var(--ease),translate .8s var(--ease),padding .35s var(--ease),color .3s;transition-delay:calc(.15s + var(--i,0) * 70ms),calc(.15s + var(--i,0) * 70ms),0s,0s}
+.js .rv.in .svc-items li,.js .rv.in.client-list li,.js .rv.in .promises li{opacity:1;translate:0}
+@media (hover:hover){.client-list li:hover{padding-left:10px;color:var(--cyan-text)}}
+
+.step::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--line);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s var(--ease);transition-delay:var(--d,0s)}
+.step.in::before{transform:scaleX(1)}
+.js .step .n{display:inline-block;opacity:0;transform:translateY(20px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0s) + .25s)}
+.js .step.in .n{opacity:1;transform:none}
+.creds dd{min-height:1.1em}
+
+.fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--cyan);opacity:0}
+.fab.show::before{animation:ping 3.2s var(--ease) 1s infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.55);opacity:0}}
+
+@media (prefers-reduced-motion:reduce){
+  .split .w > span,.js .h-in,.js .hero-facts div,.js .step .n{transform:none;opacity:1;transition:none}
+  .js .svc-items li,.js .client-list li,.js .promises li{opacity:1;translate:0;transition:none}
+  .js .svc-items h4 svg,.js .promises svg{stroke-dashoffset:0;transition:none}
+  .step::before{transform:none;transition:none}
+  .marquee .track,.fab.show::before{animation:none}
+  .progress{display:none}
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width:700px){
+  :root{--gutter:40px}
+  .hero-cta{grid-template-columns:auto auto;justify-content:start}
+  .facts-strip dl{grid-template-columns:repeat(4,1fr)}
+  .facts-strip div{padding:22px 18px;border-top:0 !important}
+  .facts-strip div:first-child{padding-left:0}
+  .facts-strip div + div{border-left:1px solid rgba(255,255,255,.12)}
+  .creds dl{grid-template-columns:repeat(4,1fr)}
+  .two{grid-template-columns:1fr 1fr;gap:16px}
+  .form{padding:40px}
+  .cta .row{grid-template-columns:auto auto;justify-content:start}
+  .foot-bottom{display:flex;justify-content:space-between}
+  .clients-grid{grid-template-columns:1fr 1fr;align-items:start}
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width:1000px){
+  body{font-size:1.09rem}
+  section{padding:128px 0}
+  .head-row{height:84px}
+  html{scroll-padding-top:84px}
+  .menu-btn,.overlay{display:none}
+  .nav{display:flex;align-items:center;gap:36px}
+  .nav ul{display:flex;gap:32px;list-style:none}
+  .nav ul a{color:#fff;opacity:.85;text-decoration:none;font-weight:500;padding:6px 0;position:relative;transition:opacity .2s}
+  .nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+  .nav ul a:hover{opacity:1}
+  .nav ul a:hover::after{transform:scaleX(1)}
+  .nav .btn{min-height:46px;padding:0 22px;font-size:.95rem}
+  .hero-inner{padding:128px 0 48px}
+  .hero-cta{margin-top:36px}
+  .hero-facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(32px, 7svh, 72px);border-top:1px solid rgba(255,255,255,.22)}
+  .hero-facts div{padding:20px 24px 0 0}
+  .hero-facts div + div{padding-left:24px;border-left:1px solid rgba(255,255,255,.22)}
+  .hero-facts dt{font-size:.9rem;color:var(--on-ink-2)}
+  .hero-facts dd{font-weight:600;color:#fff;margin-top:2px}
+  .facts-strip{display:none}
+  .intro-grid{grid-template-columns:1.25fr 1fr;gap:80px;align-items:start;margin-top:72px}
+  .intro .copy{padding-top:12px}
+  .svc-head{grid-template-columns:1fr 1fr;align-items:end;margin-bottom:80px}
+  .pillar{grid-template-columns:1fr 1fr;gap:88px;padding:88px 0;align-items:start}
+  .pillar:nth-of-type(even) figure{order:2}
+  .pillar figure{position:sticky;top:120px}
+  .pillar figure img{aspect-ratio:4/5}
+  .pillar .inset{display:block;position:absolute;width:46%;right:0;bottom:0;border-top:10px solid var(--paper);border-left:10px solid var(--paper)}
+  .pillar .inset img{aspect-ratio:1}
+  .creds{padding:96px 0}
+  .creds dl{margin-top:56px;gap:32px}
+  .steps{grid-template-columns:repeat(4,1fr);gap:32px;margin-top:64px}
+  .step{grid-template-columns:1fr;gap:0;padding-top:28px;align-content:start}
+  .step .n{font-size:3.4rem;margin-bottom:28px}
+  .craft-grid{grid-template-columns:1fr 1fr;align-items:stretch}
+  .craft figure img{height:100%;aspect-ratio:auto;min-height:640px}
+  .craft .copy{padding:120px 8vw 120px 88px;align-self:center}
+  .clients-grid{grid-template-columns:1.1fr .9fr;gap:96px;align-items:center}
+  .cta{padding:180px 0}
+  .contact-grid{grid-template-columns:1fr 1.05fr;gap:96px;align-items:start}
+  .form{padding:48px}
+  .foot-top{grid-template-columns:1.3fr 1fr;align-items:end}
+  .fab{display:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-growth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+    <symbol id="i-finance" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M10 21V10M14 21V10M19 21V10M2 10l10-7 10 7z"/></symbol>
+    <symbol id="i-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l15-6v14L3 13z"/><path d="M7 12.5V18a2 2 0 0 0 4 0v-4"/><path d="M21 9v6"/></symbol>
+    <symbol id="i-tech" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M9 9l-2 1.5L9 12M15 9l2 1.5-2 1.5"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14c2.3.2 4 1.8 4.5 4.5"/></symbol>
+    <symbol id="i-ship" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18c2 1.5 4 1.5 6 0 2 1.5 4 1.5 6 0 2 1.5 4 1.5 6 0"/><path d="M4 15l-1-4h18l-2 4"/><path d="M7 11V6h7v5M14 8h3v3"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 7.8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-head" id="head">
+  <div class="wrap head-row">
+    <a href="#main" class="brand" aria-label="Peculiar Solutions, back to top">
+      <img src="assets/logo-full-white.svg" alt="Peculiar Solutions" width="556" height="145">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#process">How we work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn-light" href="#contact">Get in touch</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="overlay"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="overlay" id="overlay">
+  <nav aria-label="Mobile">
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#process">How we work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="ov-foot">
+    <a class="btn btn-light" href="https://wa.me/233247223720" target="_blank" rel="noopener"><svg><use href="#i-whatsapp"/></svg>WhatsApp us</a>
+    <a class="btn btn-outline-light num" href="tel:+233247223720"><svg><use href="#i-phone"/></svg>024 722 3720</a>
+    <p>H/No. 30 Macaroni St, Adenta, Accra</p>
+  </div>
+</div>
+
+<main id="main">
+<section class="hero">
+  <picture>
+    <img src="assets/img/hero-sm.webp" srcset="assets/img/hero-sm.webp 1200w, assets/img/hero.webp 2400w" sizes="100vw" alt="Accra city under heavy storm clouds" width="2400" height="1600" fetchpriority="high">
+  </picture>
+  <div class="hero-inner">
+    <div class="wrap">
+      <h1 data-split style="--d0:120ms">We plan it, source it, brand it and ship it.</h1>
+      <p class="sub h-in" style="--d:.45s">Peculiar Solutions is a registered Accra firm for growing businesses. Strategy, finance, people, branding, technology, supplies and shipping, under one roof.</p>
+      <div class="hero-cta h-in" style="--d:.6s">
+        <a class="btn btn-light" href="https://wa.me/233247223720?text=Hello%20Peculiar%20Solutions%2C%20I%20would%20like%20to%20talk%20about%20my%20business." target="_blank" rel="noopener"><svg><use href="#i-whatsapp"/></svg>Talk to us on WhatsApp</a>
+        <a class="btn btn-outline-light" href="#services">See what we do<svg class="arr"><use href="#i-arrow"/></svg></a>
+      </div>
+      <dl class="hero-facts">
+        <div><dt>Registered in Ghana</dt><dd class="num">BN084321024</dd></div>
+        <div><dt>Office</dt><dd>Adenta, Accra</dd></div>
+        <div><dt>Established</dt><dd class="num">2024</dd></div>
+        <div><dt>Services</dt><dd>Seven, one team</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<div class="facts-strip">
+  <div class="wrap">
+    <dl>
+      <div><dt>Registered in Ghana</dt><dd class="num">BN084321024</dd></div>
+      <div><dt>Office</dt><dd>Adenta, Accra</dd></div>
+      <div><dt>Established</dt><dd class="num">2024</dd></div>
+      <div><dt>Services</dt><dd>Seven, one team</dd></div>
+    </dl>
+  </div>
+</div>
+
+<section class="intro" id="about">
+  <div class="wrap">
+    <h2 data-split>Growing businesses need more than one kind of help. <strong>We bring it under one roof,</strong> so you explain your business once.</h2>
+    <div class="intro-grid">
+      <figure class="img-rv"><img data-par src="assets/img/meeting-sm.webp" srcset="assets/img/meeting-sm.webp 900w, assets/img/meeting.webp 1800w" sizes="(min-width:1000px) 55vw, 100vw" alt="A team meeting around a white table in a bright office" width="1800" height="1200" loading="lazy"></figure>
+      <div class="copy rv" style="--d:.1s">
+        <p>Peculiar Solutions was registered in 2024 and works from an office on Macaroni Street in Adenta. A business might start with us on a plan, then need materials, a brand, a website and its first staff. Instead of five different firms, it deals with one team that already knows the background.</p>
+        <ul class="promises rv">
+          <li><svg><use href="#i-check"/></svg><div><strong>The price before the work</strong><span>A written plan with what we deliver, by when, and the cost, agreed before we start.</span></div></li>
+          <li><svg><use href="#i-check"/></svg><div><strong>One person on your job</strong><span>You know who is handling it and you can reach them directly.</span></div></li>
+          <li><svg><use href="#i-check"/></svg><div><strong>Updates without chasing</strong><span>We tell you how it is going at every stage.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee"><button class="mq-btn" type="button" aria-pressed="false" aria-label="Pause the moving list of services"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect class="pa" x="7" y="5" width="3.5" height="14" rx="1"/><rect class="pa" x="13.5" y="5" width="3.5" height="14" rx="1"/><path class="pl" d="M8 5.5v13l11-6.5z"/></svg></button><div class="track" aria-hidden="true"><span>Business development</span><i></i><span>Financial advisory</span><i></i><span>HR consultancy</span><i></i><span>Marketing and branding</span><i></i><span>Technology and digital</span><i></i><span>Trading and supply</span><i></i><span>Shipping and logistics</span><i></i><span>Business development</span><i></i><span>Financial advisory</span><i></i><span>HR consultancy</span><i></i><span>Marketing and branding</span><i></i><span>Technology and digital</span><i></i><span>Trading and supply</span><i></i><span>Shipping and logistics</span><i></i></div></div>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="svc-head">
+      <h2 data-split>Seven services in three areas</h2>
+      <p class="lede rv" style="--d:.08s">Hire us for one job or bring several together. Each area is handled by people who do that work every day.</p>
+    </div>
+
+    <article class="pillar">
+      <figure class="img-rv"><img data-par src="assets/img/tower-sm.webp" srcset="assets/img/tower-sm.webp 800w, assets/img/tower.webp 1600w" sizes="(min-width:1000px) 45vw, 100vw" alt="A modern curved office building in Accra seen from below" width="1600" height="2133" loading="lazy"></figure>
+      <div class="rv">
+        <h3>Advice and planning</h3>
+        <p class="tag">For the decisions that shape the business: where to grow, how to fund it, and who to hire.</p>
+        <ul class="svc-items">
+          <li><h4><svg><use href="#i-growth"/></svg>Business development</h4><p>Business plans, entering a new market, growth strategy, and fixing the processes that quietly cost you money.</p><a class="link" href="#" data-ask="business development">Ask about this<svg><use href="#i-arrow"/></svg></a></li>
+          <li><h4><svg><use href="#i-finance"/></svg>Financial advisory</h4><p>Budgets and forecasts you can follow, getting your records ready for a bank or an investor, and cost control.</p><a class="link" href="#" data-ask="financial advisory">Ask about this<svg><use href="#i-arrow"/></svg></a></li>
+          <li><h4><svg><use href="#i-people"/></svg>HR consultancy</h4><p>Recruitment, HR policies, staff training and a fair way to review performance.</p><a class="link" href="#" data-ask="HR consultancy">Ask about this<svg><use href="#i-arrow"/></svg></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="pillar">
+      <figure class="img-rv"><img data-par src="assets/img/digital-sm.webp" srcset="assets/img/digital-sm.webp 900w, assets/img/digital.webp 1800w" sizes="(min-width:1000px) 45vw, 100vw" alt="A person working on a laptop in a dark room lit by screens" width="1800" height="1202" loading="lazy"></figure>
+      <div class="rv">
+        <h3>Brand and digital</h3>
+        <p class="tag">How customers find you, recognise you and deal with you.</p>
+        <ul class="svc-items">
+          <li><h4><svg><use href="#i-brand"/></svg>Marketing and branding</h4><p>Brand identity, digital marketing, social media and campaigns that put you in front of the right customers.</p><a class="link" href="#" data-ask="marketing and branding">Ask about this<svg><use href="#i-arrow"/></svg></a></li>
+          <li><h4><svg><use href="#i-tech"/></svg>Technology and digital</h4><p>Websites, business software and IT support, and moving paper records and manual work onto simple digital tools.</p><a class="link" href="#" data-ask="technology and digital services">Ask about this<svg><use href="#i-arrow"/></svg></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="pillar">
+      <figure class="img-rv"><img data-par src="assets/img/port-sm.webp" srcset="assets/img/port-sm.webp 900w, assets/img/port.webp 1800w" sizes="(min-width:1000px) 45vw, 100vw" alt="Aerial view of cranes unloading a container ship at a port" width="1800" height="1013" loading="lazy">
+        <span class="inset"><img src="assets/img/build-sm.webp" alt="Workers on a building site" width="900" height="507" loading="lazy"></span></figure>
+      <div class="rv">
+        <h3>Supply and logistics</h3>
+        <p class="tag">The physical side most consultancies leave to someone else: getting goods bought, moved and delivered.</p>
+        <ul class="svc-items">
+          <li><h4><svg><use href="#i-box"/></svg>Trading and supply</h4><p>General supply and procurement, including construction materials, hardware and plumbing supplies. Send us the list and the site.</p><a class="link" href="#" data-ask="trading and supply">Ask about this<svg><use href="#i-arrow"/></svg></a></li>
+          <li><h4><svg><use href="#i-ship"/></svg>Shipping and logistics</h4><p>Freight coordination, clearing support and distribution across Ghana, plus finding and buying products abroad for you.</p><a class="link" href="#" data-ask="shipping and logistics">Ask about this<svg><use href="#i-arrow"/></svg></a></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="creds">
+  <div class="wrap">
+    <h2 data-split>A registered Ghanaian business you can check.</h2>
+    <dl class="rv" style="--d:.08s">
+      <div><dt>Business registration</dt><dd class="num">BN084321024</dd></div>
+      <div><dt>Management consultancy</dt><dd class="num">ISIC 7020</dd></div>
+      <div><dt>Trading and supply</dt><dd class="num">ISIC 4663</dd></div>
+      <div><dt>Ghana Post GPS</dt><dd class="num">GD-029-1970</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <h2 data-split>How we work</h2>
+    <p class="lede rv" style="margin-top:16px;--d:.06s">Four steps, and you always know which one we are on.</p>
+    <ol class="steps">
+      <li class="step rv"><span class="n">1</span><div><h3>We listen</h3><p>You tell us what you are trying to do. We ask until we understand the real problem, not only the request.</p></div></li>
+      <li class="step rv" style="--d:.08s"><span class="n">2</span><div><h3>We quote</h3><p>A plan with what we will deliver, the timeline and the cost, agreed before anything starts.</p></div></li>
+      <li class="step rv" style="--d:.16s"><span class="n">3</span><div><h3>We deliver</h3><p>We do the work and keep you posted at each stage.</p></div></li>
+      <li class="step rv" style="--d:.24s"><span class="n">4</span><div><h3>We follow up</h3><p>We check the results with you, fix what needs fixing, and stay on for the next step.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="craft">
+  <div class="craft-grid">
+    <figure class="img-rv"><img data-par src="assets/img/craft-sm.webp" srcset="assets/img/craft-sm.webp 800w, assets/img/craft.webp 1600w" sizes="(min-width:1000px) 50vw, 100vw" alt="A watchmaker in Accra working on a watch movement with a loupe" width="1600" height="1550" loading="lazy"></figure>
+    <div class="copy rv">
+      <h2>Small jobs get the same care as big ones.</h2>
+      <p>Whether it is one business plan or a full order of building materials, the same team checks the details, keeps the promises and answers the phone.</p>
+      <a class="btn btn-light" href="#contact">Start a conversation<svg class="arr"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="clients">
+  <div class="wrap clients-grid">
+    <div>
+      <h2 data-split>Who we work with</h2>
+      <p class="lede rv" style="margin-top:16px;--d:.06s">From someone registering their first business to an organisation that needs a steady supplier.</p>
+      <ul class="client-list rv" style="--d:.1s">
+        <li>Startups and founders<span>planning, branding</span></li>
+        <li>Small and medium businesses<span>growth, staff, systems</span></li>
+        <li>Construction and real estate<span>materials, hardware</span></li>
+        <li>Importers and exporters<span>shipping, clearing</span></li>
+        <li>Retail and distribution<span>supply, logistics</span></li>
+        <li>Corporate organisations<span>supply, advisory</span></li>
+        <li>NGOs and institutions<span>procurement, HR</span></li>
+        <li>Professional services<span>branding, tech</span></li>
+        <li>Ghanaians investing from abroad<span>a team on the ground</span></li>
+      </ul>
+    </div>
+    <figure class="img-rv"><img data-par src="assets/img/trader-sm.webp" srcset="assets/img/trader-sm.webp 700w, assets/img/trader.webp 1400w" sizes="(min-width:1000px) 40vw, (min-width:700px) 50vw, 100vw" alt="A trader carrying goods on her head along an Accra street" width="1400" height="2100" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="cta">
+  <picture><img data-par="60" src="assets/img/blackstar-sm.webp" srcset="assets/img/blackstar-sm.webp 1000w, assets/img/blackstar.webp 2000w" sizes="100vw" alt="" width="2000" height="1333" loading="lazy"></picture>
+  <div class="wrap">
+    <h2 data-split>Tell us where your business is going.</h2>
+    <p class="rv" style="--d:.06s">Send a WhatsApp message or call. We usually reply within one business day.</p>
+    <div class="row rv" style="--d:.12s">
+      <a class="btn btn-light" href="https://wa.me/233247223720?text=Hello%20Peculiar%20Solutions%2C%20I%20would%20like%20to%20talk%20about%20my%20business." target="_blank" rel="noopener"><svg><use href="#i-whatsapp"/></svg>WhatsApp us</a>
+      <a class="btn btn-outline-light num" href="tel:+233247223720"><svg><use href="#i-phone"/></svg>Call 024 722 3720</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 data-split>Contact us</h2>
+      <p class="lede rv" style="--d:.06s">Visit, call, message or email. Or use the form and we will get back to you.</p>
+      <ul class="details rv" style="--d:.1s">
+        <li><a href="https://wa.me/233247223720" target="_blank" rel="noopener"><svg><use href="#i-whatsapp"/></svg><span><small>WhatsApp</small><strong class="num">+233 24 722 3720</strong></span><svg class="go"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="tel:+233247223720"><svg><use href="#i-phone"/></svg><span><small>Phone</small><strong class="num">+233 24 722 3720</strong></span><svg class="go"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="mailto:pgaddo21@gmail.com"><svg><use href="#i-mail"/></svg><span><small>Email</small><strong>pgaddo21@gmail.com</strong></span><svg class="go"><use href="#i-arrow"/></svg></a></li>
+        <li><div class="static"><svg><use href="#i-pin"/></svg><span><small>Office</small><strong>H/No. 30 Macaroni St, Adenta, Accra</strong><span class="sub">Near Light Academy School. GPS <span class="num">GD-029-1970</span></span><span class="sub">P.O. Box KS 5565, Kumasi</span></span></div></li>
+      </ul>
+    </div>
+
+    <form class="form rv" id="enquiry" novalidate style="--d:.12s">
+      <h3>Send an enquiry</h3>
+      <p class="note-top">A few details and we will reply.</p>
+      <div class="two">
+        <div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required><span class="err">Please add your name.</span></div>
+        <div class="f"><label for="company">Business name <em>(optional)</em></label><input id="company" name="company" autocomplete="organization"></div>
+      </div>
+      <div class="two">
+        <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required><span class="err">Please enter an email address we can reply to.</span></div>
+        <div class="f"><label for="phone">Phone <em>(optional)</em></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="024 000 0000"></div>
+      </div>
+      <div class="f"><label for="service">What is it about?</label>
+        <select id="service" name="service">
+          <option>Business development</option><option>Financial advisory</option><option>HR consultancy</option>
+          <option>Marketing and branding</option><option>Technology and digital</option>
+          <option>Trading and supply</option><option>Shipping and logistics</option><option>Not sure, or more than one</option>
+        </select></div>
+      <div class="f"><label for="msg">Tell us a bit about it</label><textarea id="msg" name="msg" required placeholder="What you need, and by when"></textarea><span class="err">Please write a short message.</span></div>
+      <button class="btn btn-ink" type="submit">Send enquiry<svg class="arr"><use href="#i-arrow"/></svg></button>
+      <p class="note">This opens your email app with the message filled in.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <img class="foot-logo" src="assets/logo-full-white.svg" alt="Peculiar Solutions" width="556" height="145" loading="lazy">
+    <div class="foot-top">
+      <p class="big">Have a project in mind? <a href="https://wa.me/233247223720" target="_blank" rel="noopener">Message us on WhatsApp.</a></p>
+      <div class="foot-cols">
+        <div><h4>Services</h4><ul>
+          <li><a href="#services">Business development</a></li><li><a href="#services">Financial advisory</a></li><li><a href="#services">HR consultancy</a></li><li><a href="#services">Marketing and branding</a></li><li><a href="#services">Technology</a></li><li><a href="#services">Trading and supply</a></li><li><a href="#services">Shipping</a></li>
+        </ul></div>
+        <div><h4>Company</h4><ul>
+          <li><a href="#about">About</a></li><li><a href="#process">How we work</a></li><li><a href="#contact">Contact</a></li><li><a href="Peculiar-Solutions-Company-Profile.pdf" target="_blank">Company profile (PDF)</a></li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="foot-bottom"><span>&copy; <span id="yr" class="num">2026</span> Peculiar Solutions. Adenta, Accra.</span><span class="num">Registered in Ghana, Business Reg. No. BN084321024</span></div>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="https://wa.me/233247223720?text=Hello%20Peculiar%20Solutions%2C%20I%20would%20like%20to%20talk%20about%20my%20business." target="_blank" rel="noopener" aria-label="Message Peculiar Solutions on WhatsApp"><svg><use href="#i-whatsapp"/></svg></a>
+
+<script>
+(function(){
+  var WA = 'https://wa.me/233247223720?text=';
+  document.querySelectorAll('[data-ask]').forEach(function(a){
+    a.href = WA + encodeURIComponent('Hello Peculiar Solutions, I would like to ask about ' + a.dataset.ask + '.');
+    a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('aria-label', 'Ask about ' + a.dataset.ask + ' on WhatsApp');
+  });
+
+  var head = document.getElementById('head'), fab = document.getElementById('fab');
+  var onScroll = function(){
+    var y = scrollY;
+    head.classList.toggle('solid', y > 40);
+    var nearEnd = (innerHeight + y) > (document.body.scrollHeight - 900);
+    fab.classList.toggle('show', y > innerHeight * .8 && !nearEnd);
+  };
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  var btn = document.querySelector('.menu-btn'), root = document.documentElement;
+  var setMenu = function(open){
+    root.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  btn.addEventListener('click', function(){ setMenu(!root.classList.contains('menu-open')); });
+  document.querySelectorAll('.overlay a').forEach(function(a){ a.addEventListener('click', function(){ setMenu(false); }); });
+  addEventListener('keydown', function(e){ if (e.key === 'Escape') setMenu(false); });
+
+  var els = document.querySelectorAll('.rv, .img-rv');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -10% 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  } else els.forEach(function(el){ el.classList.add('in'); });
+
+  var form = document.getElementById('enquiry');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!form.checkValidity()){ form.reportValidity(); return; }
+    var v = function(id){ return document.getElementById(id).value.trim(); };
+    var subject = 'Enquiry: ' + v('service') + ', from ' + v('name');
+    var body = 'Name: ' + v('name') + '\nBusiness: ' + v('company') + '\nEmail: ' + v('email') + '\nPhone: ' + v('phone') + '\nAbout: ' + v('service') + '\n\n' + v('msg');
+    location.href = 'mailto:pgaddo21@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  });
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hero = document.querySelector('.hero');
+  if (reduce){ hero.classList.add('ready'); return; }
+
+  /* Split headings into words that rise into place */
+  function split(el){
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n, i = 0;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function(t){
+      var frag = document.createDocumentFragment();
+      t.textContent.split(/(\s+)/).forEach(function(part){
+        if (!part) return;
+        if (/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(' ')); return; }
+        var w = document.createElement('span'); w.className = 'w';
+        var inner = document.createElement('span'); inner.style.setProperty('--i', i++); inner.textContent = part;
+        w.appendChild(inner); frag.appendChild(w);
+      });
+      t.parentNode.replaceChild(frag, t);
+    });
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g,' ').trim());
+    el.classList.add('split');
+  }
+  var splits = document.querySelectorAll('[data-split]');
+  splits.forEach(split);
+
+  /* Stagger indexes for lists */
+  document.querySelectorAll('.svc-items, .client-list, .promises').forEach(function(list){
+    Array.prototype.forEach.call(list.children, function(li, i){ li.style.setProperty('--i', i); var s = li.querySelector('svg'); if (s) s.style.setProperty('--i', i); });
+  });
+  document.querySelectorAll('.hero-facts div').forEach(function(d, i){ d.style.setProperty('--i', i); });
+
+  /* Hero entrance */
+  var h1 = hero.querySelector('h1');
+  requestAnimationFrame(function(){ setTimeout(function(){ h1.classList.add('in'); hero.classList.add('ready'); }, 60); });
+
+  /* Credentials: digits roll into place */
+  function roll(dd){
+    var final = dd.textContent, start = performance.now(), dur = 1100;
+    dd.setAttribute('aria-label', final);
+    (function tick(now){
+      var t = Math.min(1, (now - start) / dur), out = '';
+      for (var k = 0; k < final.length; k++){
+        var c = final[k], settle = (k / final.length) * .7 + .3;
+        out += (/\d/.test(c) && t < settle) ? Math.floor(Math.random() * 10) : c;
+      }
+      dd.textContent = out;
+      if (t < 1) requestAnimationFrame(tick); else dd.textContent = final;
+    })(start);
+  }
+
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      if (e.target.matches('.creds dl')) e.target.querySelectorAll('dd').forEach(function(dd, i){ setTimeout(function(){ roll(dd); }, i * 140); });
+      io.unobserve(e.target);
+    });
+  }, {rootMargin:'0px 0px -12% 0px'});
+  splits.forEach(function(el){ if (el !== h1) io.observe(el); });
+  io.observe(document.querySelector('.creds dl'));
+
+  /* Scroll: progress bar, tucking header, parallax */
+  var bar = document.getElementById('progress'), head = document.getElementById('head');
+  var heroImg = hero.querySelector('img'), pars = Array.prototype.slice.call(document.querySelectorAll('[data-par]'));
+  var lastY = scrollY, ticking = false;
+  function frame(){
+    ticking = false;
+    var y = scrollY, vh = innerHeight, max = document.documentElement.scrollHeight - vh;
+    bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+    var menuOpen = document.documentElement.classList.contains('menu-open');
+    if (!menuOpen) head.classList.toggle('tuck', y > lastY && y > vh * .6);
+    lastY = y;
+    if (y < vh) heroImg.style.setProperty('--py', (y * .28).toFixed(1) + 'px');
+    var amt = innerWidth < 700 ? 18 : 36;
+    pars.forEach(function(img){
+      var r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      var prog = (r.top + r.height / 2 - vh / 2) / vh;
+      var a = img.dataset.par ? +img.dataset.par : amt;
+      img.style.setProperty('--py', (-prog * a).toFixed(1) + 'px');
+    });
+  }
+  addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(frame); } }, {passive:true});
+  addEventListener('resize', frame); frame();
+
+  var mq = document.querySelector('.marquee'), mqb = mq.querySelector('.mq-btn');
+  mqb.addEventListener('click', function(){ var p = mq.classList.toggle('paused'); mqb.setAttribute('aria-pressed', p); mqb.setAttribute('aria-label', p ? 'Play the moving list of services' : 'Pause the moving list of services'); });
+
+  /* Buttons lean toward the cursor on desktop */
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches){
+    document.querySelectorAll('.btn').forEach(function(b){
+      b.addEventListener('pointermove', function(e){
+        var r = b.getBoundingClientRect();
+        b.style.translate = ((e.clientX - r.left - r.width / 2) * .18).toFixed(1) + 'px ' + ((e.clientY - r.top - r.height / 2) * .3).toFixed(1) + 'px';
+      });
+      b.addEventListener('pointerleave', function(){ b.style.translate = ''; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
